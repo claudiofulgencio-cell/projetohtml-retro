@@ -1,0 +1,436 @@
+/* =========================================================
+   CONECTA TECH - style.css  (versão retrô anos 2000)
+   Abordagem "mobile first": o estilo base é o do celular
+   e as media queries ampliam o layout para telas maiores.
+   ========================================================= */
+
+/* ---------- Variáveis ---------- */
+:root {
+    --fundo: #9fd4ff;
+    --azul-escuro: #00257a;
+    --azul: #1f6fd6;
+    --azul-claro: #d6eaff;
+    --cinza: #ece9d8;          /* cinza das janelas do Windows XP */
+    --cinza-borda: #7f9db9;
+    --laranja: #ff8a00;
+    --amarelo: #ffe14d;
+    --texto: #101a3a;
+    --branco: #ffffff;
+    --fonte: Verdana, Tahoma, Geneva, sans-serif;
+    --fonte-titulo: "Trebuchet MS", Verdana, Tahoma, sans-serif;
+  }
+  
+  /* ---------- Reset básico ---------- */
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html {
+    scroll-padding-top: 90px; /* evita que o cabeçalho cubra os títulos */
+  }
+  
+  body {
+    font-family: var(--fonte);
+    font-size: 1rem;       /* 16px: confortável para ler no celular */
+    line-height: 1.6;
+    color: var(--texto);
+    /* fundo xadrez azul, bem anos 2000 */
+    background-color: var(--fundo);
+    background-image:
+      linear-gradient(45deg, rgba(255,255,255,0.35) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.35) 75%),
+      linear-gradient(45deg, rgba(255,255,255,0.35) 25%, transparent 25%, transparent 75%, rgba(255,255,255,0.35) 75%);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+  }
+  
+  /* (c) Imagens nunca ultrapassam o espaço disponível */
+  img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+  
+  a { color: #0033cc; }
+  a:visited { color: #6a1fa8; }
+  
+  .container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 0.75rem;
+  }
+  
+  /* Foco visível para quem navega pelo teclado */
+  a:focus-visible,
+  .menu-toggle:focus-visible + .menu-botao {
+    outline: 3px dotted var(--azul-escuro);
+    outline-offset: 2px;
+  }
+  
+  /* ---------- Títulos (d: fontes ajustadas para celular) ---------- */
+  h1, h2, h3 {
+    font-family: var(--fonte-titulo);
+    line-height: 1.2;
+    color: var(--azul-escuro);
+  }
+  h1 { font-size: 1.7rem; }
+  h2 {
+    font-size: 1.5rem;
+    text-align: center;
+    color: var(--branco);
+    text-shadow: 2px 2px 0 var(--azul-escuro), -1px -1px 0 var(--azul-escuro);
+  }
+  h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+  
+  /* ---------- Botões brilhantes (estilo "web 2.0") ---------- */
+  .botao {
+    display: inline-block;
+    padding: 0.8rem 1.6rem;
+    font-family: var(--fonte-titulo);
+    font-weight: bold;
+    font-size: 1rem;
+    color: var(--branco);
+    text-decoration: none;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+    background: linear-gradient(#6fb3ff 0%, #1f6fd6 50%, #0f4fb0 51%, #3d8cf0 100%);
+    border: 2px solid var(--azul-escuro);
+    border-radius: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 2px 3px 0 rgba(0, 0, 0, 0.35);
+  }
+  .botao:visited { color: var(--branco); }
+  .botao:hover { filter: brightness(1.15); }
+  .botao:active {
+    transform: translate(2px, 2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  
+  .botao--destaque {
+    background: linear-gradient(#ffd27a 0%, #ff8a00 50%, #e06a00 51%, #ffa733 100%);
+    border-color: #7a3a00;
+    font-size: 1.15rem;
+  }
+  
+  /* =========================================================
+     FAIXA DE AVISOS
+     ========================================================= */
+  .aviso {
+    overflow: hidden;
+    white-space: nowrap;
+    background: #000;
+    color: #39ff14;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.9rem;
+    padding: 0.25rem 0;
+  }
+  .aviso p {
+    display: inline-block;
+    padding-left: 100%;
+    animation: rolar 28s linear infinite;
+  }
+  @keyframes rolar {
+    to { transform: translateX(-100%); }
+  }
+  
+  /* =========================================================
+     CABEÇALHO E MENU  (a: Flexbox)
+     ========================================================= */
+  .cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(#3d8cf0, #0b4bb8 55%, #00257a);
+    border-bottom: 4px solid var(--laranja);
+  }
+  
+  .cabecalho__interno {
+    display: flex;                 /* logo de um lado, menu do outro */
+    align-items: center;
+    justify-content: space-between;
+    min-height: 60px;
+    flex-wrap: wrap;
+  }
+  
+  .logo {
+    font-family: var(--fonte-titulo);
+    font-style: italic;
+    font-weight: bold;
+    font-size: 1.6rem;
+    color: var(--branco);
+    text-decoration: none;
+    text-shadow: 2px 2px 0 var(--azul-escuro);
+  }
+  .logo:visited { color: var(--branco); }
+  .logo span { color: var(--amarelo); }
+  
+  /* Botão do menu (visível só no celular) */
+  .menu-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+  
+  .menu-botao {
+    padding: 0.4rem 0.9rem;
+    font-weight: bold;
+    color: var(--azul-escuro);
+    background: linear-gradient(#ffffff, var(--cinza));
+    border: 2px outset #ffffff;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  /* Menu no celular: fechado por padrão, itens um abaixo do outro */
+  .menu {
+    display: none;
+    flex-basis: 100%;
+  }
+  .menu-toggle:checked ~ .menu { display: block; }
+  
+  .menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    list-style: none;
+    padding: 0.6rem 0 0.8rem;
+  }
+  .menu a {
+    display: block;
+    padding: 0.7rem 1rem;         /* área de toque grande */
+    font-weight: bold;
+    color: var(--azul-escuro);
+    text-decoration: none;
+    background: linear-gradient(#ffffff, var(--cinza));
+    border: 2px outset #ffffff;
+  }
+  .menu a:visited { color: var(--azul-escuro); }
+  .menu a:hover {
+    background: var(--amarelo);
+    text-decoration: underline;
+  }
+  
+  /* =========================================================
+     JANELAS (estilo Windows XP)
+     ========================================================= */
+  .principal { padding-top: 1.25rem; padding-bottom: 1.5rem; }
+  
+  .janela {
+    background: var(--cinza);
+    border: 3px solid #0b4bb8;
+    border-radius: 10px 10px 4px 4px;
+    box-shadow: 4px 4px 0 rgba(0, 37, 122, 0.45);
+    overflow: hidden;
+  }
+  
+  .janela__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.3rem 0.5rem;
+    font-family: var(--fonte-titulo);
+    font-weight: bold;
+    font-size: 0.9rem;
+    color: var(--branco);
+    text-shadow: 1px 1px 0 var(--azul-escuro);
+    background: linear-gradient(#3d8cf0, #0b4bb8 60%, #1f6fd6);
+  }
+  
+  .janela__controles {
+    display: flex;
+    gap: 3px;
+  }
+  .janela__controles b {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    background: linear-gradient(#6fb3ff, #1f6fd6);
+    border: 1px solid var(--branco);
+    border-radius: 4px;
+  }
+  .janela__controles .fechar { background: linear-gradient(#ff9d8a, #d62a0f); }
+  
+  .janela__corpo { padding: 1.1rem; }
+  
+  /* =========================================================
+     APRESENTAÇÃO (hero)
+     ========================================================= */
+  .hero__interno {
+    display: flex;
+    flex-direction: column;       /* celular: texto em cima, imagem embaixo */
+    gap: 1.5rem;
+  }
+  
+  .hero__texto {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .hero__imagem img {
+    width: 100%;
+    border: 3px inset #ffffff;   /* moldura "afundada" */
+  }
+  
+  /* Linha arco-íris */
+  .arco-iris {
+    height: 6px;
+    margin: 1.5rem 0;
+    border: 0;
+    background: linear-gradient(90deg, #ff3b3b, #ff8a00, #ffe14d, #3ddc4a, #1f9bff, #8a3dff);
+  }
+  
+  /* =========================================================
+     SERVIÇOS  (e: um abaixo do outro no celular)
+     ========================================================= */
+  .servicos__intro {
+    margin: 0.5rem 0 1.25rem;
+    text-align: center;
+    font-weight: bold;
+    color: var(--azul-escuro);
+  }
+  
+  .servicos__lista {
+    display: flex;
+    flex-direction: column;        /* celular: um abaixo do outro */
+    gap: 1.25rem;
+  }
+  
+  .servico { flex: 1; }
+  
+  /* =========================================================
+     CONTATO
+     ========================================================= */
+  .contato {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    background: var(--amarelo);
+    border: 3px dashed var(--azul-escuro);
+  }
+  .contato h2 {
+    color: var(--azul-escuro);
+    text-shadow: none;
+  }
+  
+  /* =========================================================
+     RODAPÉ
+     ========================================================= */
+  .rodape {
+    background: linear-gradient(#00257a, #000f3d);
+    color: #cfe3ff;
+    border-top: 4px solid var(--laranja);
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+  }
+  
+  .rodape__interno {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .rodape strong { color: var(--amarelo); font-size: 1.1rem; }
+  
+  .contador__numero {
+    display: inline-block;
+    margin-top: 0.25rem;
+    padding: 0.2rem 0.6rem;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 1.4rem;
+    letter-spacing: 0.2em;
+    color: #39ff14;
+    background: #000;
+    border: 2px inset #888;
+  }
+  
+  .rodape__direitos {
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+  
+  /* =========================================================
+     (b) MEDIA QUERIES
+     ========================================================= */
+  
+  /* ---------- Tablets (a partir de 768px) ---------- */
+  @media (min-width: 768px) {
+    h1 { font-size: 2.1rem; }
+    h2 { font-size: 1.9rem; }
+  
+    .container { padding: 0 1.25rem; }
+  
+    /* Menu horizontal: some o botão, aparecem as abas */
+    .menu-botao { display: none; }
+  
+    .menu {
+      display: block;
+      flex-basis: auto;
+    }
+    .menu ul {
+      flex-direction: row;
+      gap: 0.4rem;
+      padding: 0.5rem 0;
+    }
+    .menu a { padding: 0.5rem 1.1rem; }
+  
+    /* Hero: texto e imagem lado a lado */
+    .janela__corpo { padding: 1.5rem; }
+    .hero__interno {
+      flex-direction: row;
+      align-items: center;
+      gap: 2rem;
+    }
+    .hero__texto,
+    .hero__imagem { flex: 1; }
+  
+    /* (e) Serviços lado a lado */
+    .servicos__lista {
+      flex-direction: row;
+      gap: 1.25rem;
+    }
+  
+    /* Rodapé em colunas */
+    .rodape__interno {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .rodape__direitos {
+      flex-basis: 100%;
+      padding-top: 1rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.35);
+    }
+  }
+  
+  /* ---------- Computadores (a partir de 1024px) ---------- */
+  @media (min-width: 1024px) {
+    h1 { font-size: 2.4rem; }
+    .principal { padding-top: 2rem; }
+    .janela__corpo { padding: 1.75rem; }
+    .contato { padding: 2.25rem; }
+  }
+  
+  /* ---------- Celulares pequenos (até 480px) ---------- */
+  @media (max-width: 480px) {
+    .botao {
+      width: 100%;                /* botões ocupam toda a largura */
+      text-align: center;
+    }
+  }
+  
+  /* Respeita quem prefere menos movimento */
+  @media (prefers-reduced-motion: reduce) {
+    .aviso p {
+      animation: none;
+      padding-left: 0;
+      white-space: normal;
+    }
+    .aviso { white-space: normal; }
+  }
